@@ -110,18 +110,28 @@ function initAnimations() {
       });
     }
 
-    // Assentamento cinematográfico + parallax sutil na imagem de fundo do Hero
+        // Movimento contínuo sutil (Ken Burns) + Parallax no scroll e no mouse
+    const heroSection = document.querySelector('.hero');
     const heroBg = document.querySelector('.hero__bg-img');
+
     if (heroBg) {
-      gsap.from(heroBg, {
-        scale: 1.09,
-        duration: 1.35,
-        ease: 'power3.out'
+      // Começa levemente ampliada para nunca mostrar as bordas durante o movimento
+      gsap.set(heroBg, { scale: 1.06 });
+
+      // 1. Movimento contínuo bem leve (respiração + deslocamento horizontal)
+      gsap.to(heroBg, {
+        scale: 1.11,
+        xPercent: -1.5,
+        duration: 9,
+        ease: 'sine.inOut',
+        repeat: -1,
+        yoyo: true
       });
 
+      // 2. Parallax vertical ao rolar a página
       if (typeof ScrollTrigger !== 'undefined') {
         gsap.to(heroBg, {
-          yPercent: 10,
+          yPercent: 9,
           ease: 'none',
           scrollTrigger: {
             trigger: '.hero',
@@ -133,23 +143,6 @@ function initAnimations() {
       }
     }
 
-    // Revelação suave das seções no scroll
-    if (typeof ScrollTrigger !== 'undefined') {
-      document.querySelectorAll('.gs-reveal').forEach((el) => {
-        gsap.from(el, {
-          y: 28,
-          opacity: 0,
-          duration: 0.7,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-          scrollTrigger: {
-            trigger: el,
-            start: 'top 86%',
-            once: true
-          }
-        });
-      });
-    }
   });
 }
 
