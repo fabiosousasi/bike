@@ -34,13 +34,27 @@ function initScrollHeader() {
 function initMobileMenu() {
   const toggleBtn = document.getElementById('menu-toggle');
   const drawer = document.getElementById('mobile-drawer');
+  const header = document.getElementById('site-header');
   if (!toggleBtn || !drawer) return;
 
+  const syncDrawerPosition = () => {
+    if (!header) return;
+    const headerBottom = Math.max(0, Math.round(header.getBoundingClientRect().bottom));
+    drawer.style.setProperty('--drawer-top', `${headerBottom}px`);
+  };
+
   const setOpen = (isOpen) => {
+    if (isOpen) syncDrawerPosition();
+
     toggleBtn.classList.toggle('is-open', isOpen);
     toggleBtn.setAttribute('aria-expanded', String(isOpen));
     drawer.classList.toggle('is-open', isOpen);
     drawer.setAttribute('aria-hidden', String(!isOpen));
+
+    if (header) {
+      header.classList.toggle('is-menu-open', isOpen);
+    }
+
     document.body.style.overflow = isOpen ? 'hidden' : '';
   };
 
@@ -54,6 +68,13 @@ function initMobileMenu() {
     if (event.target === drawer) setOpen(false);
   });
 
+  // Recalcula a altura caso a tela gire ou redimensione com o menu aberto
+  window.addEventListener('resize', () => {
+    if (toggleBtn.classList.contains('is-open')) {
+      syncDrawerPosition();
+    }
+  });
+
   // Fecha com tecla ESC
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && toggleBtn.classList.contains('is-open')) {
@@ -62,6 +83,7 @@ function initMobileMenu() {
     }
   });
 }
+
 
 function initAnimations() {
   if (typeof gsap === 'undefined') return;

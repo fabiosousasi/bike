@@ -183,6 +183,33 @@ p {
   -webkit-backdrop-filter: none;
 }
 
+/* Header fica sólido quando o menu mobile abre no topo */
+.site-header--transparent.is-menu-open {
+  background: var(--color-white);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.site-header--transparent.is-menu-open .brand__text strong {
+  color: var(--color-asphalt);
+}
+
+.site-header--transparent.is-menu-open .brand__text strong span {
+  color: var(--color-blue);
+}
+
+.site-header--transparent.is-menu-open .brand__text small {
+  color: var(--text-muted);
+}
+
+.site-header--transparent.is-menu-open .menu-toggle {
+  background: var(--color-white);
+  border-color: var(--border-subtle);
+}
+
+.site-header--transparent.is-menu-open .menu-toggle span {
+  background: var(--color-asphalt);
+}
+
 .site-header--transparent:not(.is-scrolled) .brand__text strong {
   color: var(--color-white);
 }
@@ -439,7 +466,7 @@ p {
 
 .mobile-drawer__panel {
   position: absolute;
-  top: var(--header-height);
+  top: var(--drawer-top, var(--header-height));
   left: 0;
   right: 0;
   background: var(--color-white);
@@ -1304,6 +1331,18 @@ p {
       rgba(8, 14, 28, 0.88) 60%,
       rgba(8, 14, 28, 0.95) 100%
     );
+  }
+}
+
+/* Mobile: oculta a top-bar (mantendo em desktop e tablet >= 768px) */
+@media (max-width: 767px) {
+  .top-bar {
+    display: none;
+  }
+
+  .hero {
+    min-height: 100vh;
+    min-height: 100svh;
   }
 }
 
