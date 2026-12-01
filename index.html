@@ -561,15 +561,19 @@
           </div>
         </div>
 
-        <div class="location__card gs-reveal">
-          <img
-            src="https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?auto=format&fit=crop&w=800&q=80"
-            alt="Fachada e bicicletas disponíveis na loja Doctor Bike Store"
-            width="580"
-            height="420"
-            loading="lazy"
-            decoding="async"
-          >
+        <div class="location__map-card gs-reveal">
+          <!-- Mapa Interativo Google Maps (Lazy Load para PageSpeed) -->
+          <div class="location__map-frame">
+            <iframe
+              title="Mapa de localização da Doctor Bike Store na Av. Santos Dumont, 925, Aldeota, Fortaleza"
+              src="https://maps.google.com/maps?q=Doctor%20Bike%20Store%2C%20Av.%20Santos%20Dumont%2C%20925%2C%20Aldeota%2C%20Fortaleza&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              width="600"
+              height="380"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+          </div>
         </div>
       </div>
     </section>
