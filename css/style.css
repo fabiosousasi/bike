@@ -177,6 +177,57 @@ p {
   height: 68px;
 }
 
+/* Header Transparente sobre o Banner (Home) */
+.site-header--transparent:not(.is-scrolled) {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.site-header--transparent:not(.is-scrolled) .brand__text strong {
+  color: var(--color-white);
+}
+
+.site-header--transparent:not(.is-scrolled) .brand__text strong span {
+  color: var(--color-yellow);
+}
+
+.site-header--transparent:not(.is-scrolled) .brand__text small {
+  color: #CBD5E1;
+}
+
+.site-header--transparent:not(.is-scrolled) .nav-link {
+  color: #E2E8F0;
+}
+
+.site-header--transparent:not(.is-scrolled) .nav-link:hover {
+  color: var(--color-white);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.site-header--transparent:not(.is-scrolled) .nav-link.is-active {
+  color: var(--color-yellow);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.site-header--transparent:not(.is-scrolled) .menu-toggle {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.site-header--transparent:not(.is-scrolled) .menu-toggle span {
+  background: var(--color-white);
+}
+
+.site-header--transparent:not(.is-scrolled) .scroll-track__lane {
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.16) 0 8px,
+    transparent 8px 16px
+  );
+}
+
 /* ==========================================================================
    CICLOVIA DE PROGRESSO DE SCROLL (NO HEADER)
    ========================================================================== */
@@ -622,12 +673,13 @@ p {
    ========================================================================== */
 .hero {
   position: relative;
-  min-height: clamp(560px, 78vh, 740px);
+  min-height: clamp(600px, 84vh, 780px);
   display: flex;
   align-items: center;
   background-color: #080E1C;
   color: var(--color-white);
-  padding: clamp(3.75rem, 6.5vw, 5.5rem) 0;
+  margin-top: calc(var(--header-height) * -1);
+  padding: calc(var(--header-height) + clamp(3rem, 5.5vw, 4.75rem)) 0 clamp(3.75rem, 6.5vw, 5.5rem);
   overflow: hidden;
   isolation: isolate;
 }
@@ -662,8 +714,9 @@ p {
     ),
     linear-gradient(
       180deg,
-      rgba(8, 14, 28, 0.25) 0%,
-      transparent 35%,
+      rgba(8, 14, 28, 0.62) 0%,
+      rgba(8, 14, 28, 0.15) 26%,
+      transparent 45%,
       rgba(8, 14, 28, 0.72) 100%
     );
 }
