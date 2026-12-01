@@ -1,0 +1,1287 @@
+/* ==========================================================================
+   DOCTOR BIKE STORE — DESIGN SYSTEM
+   Identidade Visual + Micro-interações (Design Engineering)
+   ========================================================================== */
+
+:root {
+  /* Paleta da Marca */
+  --color-blue: #0B5ED7;
+  --color-blue-dark: #0847A6;
+  --color-yellow: #FACC15;
+  --color-yellow-hover: #EAB308;
+  --color-green: #16A34A;
+  --color-green-hover: #15803D;
+  --color-asphalt: #0F172A;
+  --color-asphalt-light: #1E293B;
+  --color-offwhite: #F8FAFC;
+  --color-white: #FFFFFF;
+
+  /* Texto e Bordas */
+  --text-main: #0F172A;
+  --text-muted: #475569;
+  --text-light-muted: #94A3B8;
+  --border-subtle: rgba(15, 23, 42, 0.09);
+  --border-dark-subtle: rgba(255, 255, 255, 0.1);
+
+  /* Tipografia */
+  --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  /* Curvas de Animação (Estilo Emil Kowalski: rápidas, orgânicas, sem atraso) */
+  --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Sombras em camadas sutis */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 10px rgba(15, 23, 42, 0.06), 0 14px 32px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.14), 0 24px 60px rgba(15, 23, 42, 0.18);
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --header-height: 76px;
+}
+
+/* Reset Limpo */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text-main);
+  background-color: var(--color-offwhite);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Acessibilidade */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--color-yellow);
+  color: var(--color-asphalt);
+  font-weight: 700;
+  padding: 12px 20px;
+  z-index: 9999;
+}
+
+.skip-link:focus {
+  left: 16px;
+  top: 16px;
+  border-radius: var(--radius-sm);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 3px;
+}
+
+/* Container */
+.container {
+  width: min(1200px, 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+/* ==========================================================================
+   TOP BAR & HEADER
+   ========================================================================== */
+.top-bar {
+  background: var(--color-asphalt);
+  color: #E2E8F0;
+  font-size: 0.82rem;
+  border-bottom: 1px solid var(--border-dark-subtle);
+}
+
+.top-bar__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.55rem 0;
+  flex-wrap: wrap;
+}
+
+.top-bar__text {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dot-live {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-yellow);
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.22);
+}
+
+.top-bar__link {
+  color: var(--color-yellow);
+  font-weight: 600;
+  transition: opacity 150ms var(--ease-out-quint);
+}
+
+.top-bar__link:hover {
+  opacity: 0.85;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--header-height);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background-color 220ms var(--ease-out-quint),
+              box-shadow 220ms var(--ease-out-quint),
+              height 220ms var(--ease-out-quint);
+}
+
+.site-header.is-scrolled {
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: var(--shadow-sm);
+  height: 68px;
+}
+
+/* ==========================================================================
+   CICLOVIA DE PROGRESSO DE SCROLL (NO HEADER)
+   ========================================================================== */
+.scroll-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Faixa tracejada sutil lembrando marcação de ciclovia */
+.scroll-track__lane {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(15, 23, 42, 0.12) 0 8px,
+    transparent 8px 16px
+  );
+  overflow: hidden;
+}
+
+/* Preenchimento do trajeto percorrido (GPU-only com scaleX) */
+.scroll-track__fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--color-blue) 0%,
+    #2563EB 55%,
+    var(--color-yellow) 100%
+  );
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+/* Silhueta da bike andando sobre a linha */
+.scroll-track__bike {
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+  color: var(--color-blue);
+  opacity: 0;
+  filter: drop-shadow(0 1px 2px rgba(255, 255, 255, 0.95));
+  transition: opacity 220ms var(--ease-out-quint);
+  will-change: transform;
+}
+
+.scroll-track.is-visible .scroll-track__bike {
+  opacity: 1;
+}
+
+.scroll-track__wheel {
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-track__bike {
+    display: none;
+  }
+}
+
+.header__inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+/* Marca / Logo */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-shrink: 0;
+}
+
+.brand__mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: var(--color-blue);
+  color: var(--color-yellow);
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.brand__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.brand__text strong {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--color-asphalt);
+}
+
+.brand__text strong span {
+  color: var(--color-blue);
+}
+
+.brand__text small {
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.brand--light .brand__text strong { color: var(--color-white); }
+.brand--light .brand__text strong span { color: var(--color-yellow); }
+.brand--light .brand__text small { color: var(--text-light-muted); }
+
+/* Navegação Desktop */
+.main-nav {
+  display: flex;
+  align-items: center;
+}
+
+.nav-list {
+  display: flex;
+  list-style: none;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.nav-link {
+  position: relative;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 0.5rem 0.8rem;
+  border-radius: 8px;
+  white-space: nowrap;
+  transition: color 160ms var(--ease-out-quint), background-color 160ms var(--ease-out-quint);
+}
+
+.nav-link:hover {
+  color: var(--color-asphalt);
+  background: rgba(11, 94, 215, 0.06);
+}
+
+.nav-link.is-active {
+  color: var(--color-blue);
+  background: rgba(11, 94, 215, 0.08);
+}
+
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Botão Hamburger Mobile */
+.menu-toggle {
+  display: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--color-white);
+  cursor: pointer;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: transform 140ms var(--ease-out-quint);
+}
+
+.menu-toggle:active {
+  transform: scale(0.94);
+}
+
+.menu-toggle span {
+  width: 20px;
+  height: 2px;
+  background: var(--color-asphalt);
+  border-radius: 2px;
+  transition: transform 220ms var(--ease-out-quint), opacity 180ms ease;
+}
+
+.menu-toggle.is-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-toggle.is-open span:nth-child(2) { opacity: 0; }
+.menu-toggle.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile Drawer */
+.mobile-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms var(--ease-out-quint);
+}
+
+.mobile-drawer.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mobile-drawer__panel {
+  position: absolute;
+  top: var(--header-height);
+  left: 0;
+  right: 0;
+  background: var(--color-white);
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-16px);
+  transition: transform 260ms var(--ease-out-expo);
+}
+
+.mobile-drawer.is-open .mobile-drawer__panel {
+  transform: translateY(0);
+}
+
+.mobile-nav-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1.25rem;
+}
+
+.mobile-nav-link {
+  display: block;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.mobile-nav-link.is-active {
+  background: rgba(11, 94, 215, 0.08);
+  color: var(--color-blue);
+}
+
+.mobile-drawer__info {
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: 0.85rem;
+}
+
+/* ==========================================================================
+   BOTÕES (Física Tátil + Efeitos Bike: Sprint, Catraca & Asfalto)
+   ========================================================================== */
+.btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 0.78rem 1.35rem;
+  border-radius: 11px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: scale 140ms var(--ease-out-quint),
+              background-color 180ms var(--ease-out-quint),
+              box-shadow 220ms var(--ease-out-quint),
+              border-color 180ms var(--ease-out-quint),
+              color 180ms var(--ease-out-quint);
+}
+
+.btn:active {
+  scale: 0.97;
+}
+
+/* Feixe aerodinâmico "Sprint" que cruza o botão no hover */
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.34) 50%,
+    transparent 100%
+  );
+  transform: translateX(-160%) skewX(-18deg);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.btn:hover::before {
+  transform: translateX(290%) skewX(-18deg);
+  transition: transform 620ms var(--ease-out-expo);
+}
+
+/* Ícone de roda raiada (controlado pelo GSAP para giro contínuo de catraca) */
+.btn__wheel {
+  flex-shrink: 0;
+  will-change: transform;
+}
+
+/* Efeito Arranque na Seta (sai pela direita, entra nova pela esquerda) */
+.btn__arrow-wrap {
+  position: relative;
+  display: inline-flex;
+  width: 18px;
+  height: 18px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.btn__arrow-wrap svg {
+  position: absolute;
+  inset: 0;
+  transition: transform 320ms var(--ease-out-expo);
+}
+
+.btn__arrow-wrap svg:last-child {
+  transform: translateX(-135%);
+}
+
+.btn:hover .btn__arrow-wrap svg:first-child {
+  transform: translateX(135%);
+}
+
+.btn:hover .btn__arrow-wrap svg:last-child {
+  transform: translateX(0);
+}
+
+.btn--sm {
+  padding: 0.52rem 0.95rem;
+  font-size: 0.85rem;
+}
+
+.btn--lg {
+  padding: 0.95rem 1.65rem;
+  font-size: 1rem;
+}
+
+.btn--full {
+  width: 100%;
+}
+
+.btn--primary {
+  background: var(--color-yellow);
+  color: var(--color-asphalt);
+  box-shadow: 0 2px 8px rgba(250, 204, 21, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.btn--primary:hover {
+  background: var(--color-yellow-hover);
+  box-shadow: 0 8px 24px rgba(250, 204, 21, 0.42);
+}
+
+.btn--blue {
+  background: var(--color-blue);
+  color: var(--color-white);
+  box-shadow: 0 2px 10px rgba(11, 94, 215, 0.28);
+}
+
+.btn--blue:hover {
+  background: var(--color-blue-dark);
+  box-shadow: 0 8px 24px rgba(11, 94, 215, 0.38);
+}
+
+.btn--whatsapp {
+  background: var(--color-green);
+  color: var(--color-white);
+  box-shadow: 0 2px 10px rgba(22, 163, 74, 0.25);
+}
+
+.btn--whatsapp:hover {
+  background: var(--color-green-hover);
+  box-shadow: 0 8px 22px rgba(22, 163, 74, 0.36);
+}
+
+/* Botões secundários: faixa inferior estilo "pista / ciclovia" */
+.btn--ghost-dark,
+.btn--outline {
+  --track-color: var(--color-yellow);
+}
+
+.btn--outline {
+  --track-color: var(--color-blue);
+  background: var(--color-white);
+  color: var(--color-asphalt);
+  border-color: rgba(15, 23, 42, 0.16);
+}
+
+.btn--ghost-dark {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--color-white);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.btn--ghost-dark::after,
+.btn--outline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--track-color);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 340ms var(--ease-out-expo);
+}
+
+.btn--ghost-dark:hover::after,
+.btn--outline:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.btn--ghost-dark:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.42);
+}
+
+.btn--outline:hover {
+  border-color: rgba(11, 94, 215, 0.45);
+  color: var(--color-blue);
+}
+
+/* ==========================================================================
+   HERO SECTION (Full-Bleed Editorial)
+   ========================================================================== */
+.hero {
+  position: relative;
+  min-height: clamp(560px, 78vh, 740px);
+  display: flex;
+  align-items: center;
+  background-color: #080E1C;
+  color: var(--color-white);
+  padding: clamp(3.75rem, 6.5vw, 5.5rem) 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.hero__bg-img {
+  width: 100%;
+  height: 112%;
+  object-fit: cover;
+  object-position: 72% center;
+  transform: translateY(-4%);
+  will-change: transform;
+}
+
+/* Degradê direcional forte à esquerda + leve vinheta na base */
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      95deg,
+      rgba(8, 14, 28, 0.96) 0%,
+      rgba(8, 14, 28, 0.86) 38%,
+      rgba(10, 26, 62, 0.45) 68%,
+      rgba(8, 14, 28, 0.16) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(8, 14, 28, 0.25) 0%,
+      transparent 35%,
+      rgba(8, 14, 28, 0.72) 100%
+    );
+}
+
+.hero__container {
+  position: relative;
+  z-index: 2;
+}
+
+.hero__content {
+  max-width: 650px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.42rem 0.95rem 0.42rem 0.68rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #E2E8F0;
+  margin-bottom: 1.35rem;
+}
+
+.badge__wheel {
+  color: var(--color-yellow);
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.35));
+  animation: badgeWheelSpin 4.5s linear infinite;
+  will-change: transform;
+}
+
+@keyframes badgeWheelSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.hero__title {
+  font-size: clamp(2.4rem, 4.8vw, 4rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.25rem;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+}
+
+.text-highlight {
+  color: var(--color-yellow);
+  font-style: italic;
+}
+
+.hero__subtitle {
+  font-size: clamp(1rem, 1.3vw, 1.16rem);
+  color: #E2E8F0;
+  max-width: 50ch;
+  margin-bottom: 2.1rem;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.95rem;
+  margin-bottom: 2.75rem;
+}
+
+.hero__metrics {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem 2.25rem;
+  padding-top: 1.65rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.metric {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.metric__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--color-yellow);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.metric strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--color-white);
+  font-variant-numeric: tabular-nums;
+}
+
+.metric span {
+  display: block;
+  font-size: 0.82rem;
+  color: #CBD5E1;
+}
+
+/* ==========================================================================
+   TRUST STRIP
+   ========================================================================== */
+.trust-strip {
+  background: var(--color-white);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 1.5rem 0;
+}
+
+.trust-strip__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.trust-item__icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: rgba(11, 94, 215, 0.08);
+  display: grid;
+  place-items: center;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+.trust-item strong {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--color-asphalt);
+}
+
+.trust-item span {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   SEÇÕES GERAIS
+   ========================================================================== */
+.section {
+  padding: clamp(4rem, 7vw, 6rem) 0;
+}
+
+.section--light { background: var(--color-offwhite); }
+.section--surface { background: var(--color-white); }
+.section--dark {
+  background: var(--color-asphalt);
+  color: var(--color-white);
+}
+
+.section-header {
+  max-width: 680px;
+  margin-bottom: 3rem;
+}
+
+.section-header--split {
+  max-width: none;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 2rem;
+  align-items: end;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-blue);
+  margin-bottom: 0.65rem;
+}
+
+.eyebrow--yellow {
+  color: var(--color-yellow);
+}
+
+.section-title {
+  font-size: clamp(1.85rem, 3.2vw, 2.65rem);
+  font-weight: 800;
+  margin-bottom: 0.9rem;
+}
+
+.section-title--white { color: var(--color-white); }
+.section-desc { color: var(--text-muted); font-size: 1.02rem; }
+.section-desc--muted { color: #CBD5E1; }
+
+/* ==========================================================================
+   OFERTA DESTAQUE (BIKE ARO 29)
+   ========================================================================== */
+.featured-bike {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: clamp(1.75rem, 4vw, 3.25rem);
+  background: var(--color-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  box-shadow: var(--shadow-md);
+  align-items: center;
+}
+
+.featured-bike__media {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #F1F5F9;
+}
+
+.featured-bike__media img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 500ms var(--ease-out-expo);
+}
+
+.featured-bike:hover .featured-bike__media img {
+  transform: scale(1.03);
+}
+
+.pill-offer {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: var(--color-yellow);
+  color: var(--color-asphalt);
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+}
+
+.price-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  padding-bottom: 1.5rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+}
+
+.price-box__label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.price-box__amount {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 3.5vw, 2.9rem);
+  font-weight: 800;
+  color: var(--color-blue);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.price-box__amount span {
+  font-size: 1.35rem;
+}
+
+.price-box__installments {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  background: #F1F5F9;
+  padding: 0.45rem 0.85rem;
+  border-radius: 8px;
+}
+
+.spec-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.85rem;
+  margin-bottom: 1.75rem;
+}
+
+.spec-card {
+  padding: 0.95rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-offwhite);
+  border: 1px solid var(--border-subtle);
+}
+
+.spec-card strong {
+  display: block;
+  font-size: 0.94rem;
+  color: var(--color-asphalt);
+  margin-bottom: 0.2rem;
+}
+
+.spec-card span {
+  font-size: 0.83rem;
+  color: var(--text-muted);
+}
+
+.featured-bike__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+/* ==========================================================================
+   OFICINA & SERVIÇOS
+   ========================================================================== */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+  margin-bottom: 2.75rem;
+}
+
+.service-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-dark-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.75rem 1.5rem;
+  transition: transform 240ms var(--ease-out-quint),
+              border-color 240ms var(--ease-out-quint),
+              background-color 240ms var(--ease-out-quint);
+}
+
+.service-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(250, 204, 21, 0.45);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.service-card__num {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--color-yellow);
+  margin-bottom: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.service-card h3 {
+  font-size: 1.2rem;
+  color: var(--color-white);
+  margin-bottom: 0.65rem;
+}
+
+.service-card p {
+  font-size: 0.92rem;
+  color: #CBD5E1;
+}
+
+.section-cta {
+  text-align: center;
+}
+
+/* ==========================================================================
+   PROMO BANNER LOJA ONLINE
+   ========================================================================== */
+.promo-banner {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 2.5rem;
+  align-items: center;
+  background: var(--color-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.75rem, 4vw, 3rem);
+  box-shadow: var(--shadow-sm);
+}
+
+.promo-banner h2 {
+  font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+  margin-bottom: 0.9rem;
+}
+
+.promo-banner p {
+  color: var(--text-muted);
+  margin-bottom: 1.65rem;
+}
+
+.promo-banner__media img {
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
+/* ==========================================================================
+   LOCALIZAÇÃO
+   ========================================================================== */
+.location-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: center;
+}
+
+.info-list {
+  display: grid;
+  gap: 1rem;
+  margin: 1.75rem 0 2rem;
+}
+
+.info-item {
+  padding-left: 1rem;
+  border-left: 3px solid var(--color-blue);
+}
+
+.info-item dt {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.info-item dd {
+  font-weight: 600;
+  color: var(--color-asphalt);
+  margin-top: 0.15rem;
+}
+
+.info-item a:hover {
+  color: var(--color-blue);
+  text-decoration: underline;
+}
+
+.location__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.location__card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-md);
+}
+
+/* ==========================================================================
+   FOOTER & WHATSAPP FLUTUANTE
+   ========================================================================== */
+.site-footer {
+  background: var(--color-asphalt);
+  color: #CBD5E1;
+  padding: 4rem 0 2rem;
+  border-top: 1px solid var(--border-dark-subtle);
+}
+
+.footer__grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 2.5rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid var(--border-dark-subtle);
+}
+
+.footer__brand p {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: var(--text-light-muted);
+  max-width: 34ch;
+}
+
+.footer__col h3 {
+  font-size: 0.95rem;
+  color: var(--color-white);
+  margin-bottom: 1rem;
+}
+
+.footer__col ul {
+  list-style: none;
+  display: grid;
+  gap: 0.55rem;
+  font-size: 0.9rem;
+}
+
+.footer__col a:hover {
+  color: var(--color-yellow);
+}
+
+.footer__bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  font-size: 0.84rem;
+  color: var(--text-light-muted);
+}
+
+.whatsapp-float {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: var(--color-green);
+  color: var(--color-white);
+  padding: 0.85rem 1.15rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  box-shadow: 0 10px 28px rgba(22, 163, 74, 0.35);
+  transition: transform 180ms var(--ease-out-quint), background-color 160ms ease;
+}
+
+.whatsapp-float:hover {
+  background: var(--color-green-hover);
+  transform: translateY(-2px);
+}
+
+.whatsapp-float:active {
+  transform: scale(0.96);
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE
+   ========================================================================== */
+@media (max-width: 1080px) {
+  .main-nav { display: none; }
+  .menu-toggle { display: flex; }
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer__grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 860px) {
+  .featured-bike,
+  .section-header--split,
+  .promo-banner,
+  .location-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .trust-strip__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .top-bar__inner {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .hero {
+    min-height: 540px;
+  }
+
+  .hero__bg-img {
+    object-position: 65% center;
+  }
+
+  .hero__overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(8, 14, 28, 0.82) 0%,
+      rgba(8, 14, 28, 0.88) 60%,
+      rgba(8, 14, 28, 0.95) 100%
+    );
+  }
+}
+
+@media (max-width: 560px) {
+  .trust-strip__grid,
+  .spec-grid,
+  .services-grid,
+  .footer__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .header__actions .btn--whatsapp {
+    display: none;
+  }
+
+  .whatsapp-float__label {
+    display: none;
+  }
+
+  .whatsapp-float {
+    padding: 0.95rem;
+  }
+}
+
+/* Respeito a preferência de movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
