@@ -184,29 +184,29 @@ p {
 }
 
 /* Header fica sólido quando o menu mobile abre no topo */
-.site-header--transparent.is-menu-open {
+.site-header.site-header--transparent.is-menu-open {
   background: var(--color-white);
   border-bottom: 1px solid var(--border-subtle);
 }
 
-.site-header--transparent.is-menu-open .brand__text strong {
+.site-header.site-header--transparent.is-menu-open .brand__text strong {
   color: var(--color-asphalt);
 }
 
-.site-header--transparent.is-menu-open .brand__text strong span {
+.site-header.site-header--transparent.is-menu-open .brand__text strong span {
   color: var(--color-blue);
 }
 
-.site-header--transparent.is-menu-open .brand__text small {
+.site-header.site-header--transparent.is-menu-open .brand__text small {
   color: var(--text-muted);
 }
 
-.site-header--transparent.is-menu-open .menu-toggle {
+.site-header.site-header--transparent.is-menu-open .menu-toggle {
   background: var(--color-white);
   border-color: var(--border-subtle);
 }
 
-.site-header--transparent.is-menu-open .menu-toggle span {
+.site-header.site-header--transparent.is-menu-open .menu-toggle span {
   background: var(--color-asphalt);
 }
 
