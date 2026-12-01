@@ -1575,7 +1575,6 @@ p {
 @media (max-width: 1080px) {
   .main-nav { display: none; }
   .menu-toggle { display: flex; }
-  .services-grid { grid-template-columns: repeat(2, 1fr); }
   .footer__grid { grid-template-columns: repeat(2, 1fr); }
   .offer-grid { grid-template-columns: 1fr; }
 }
@@ -1645,7 +1644,6 @@ p {
 @media (max-width: 560px) {
   .trust-strip__grid,
   .spec-grid,
-  .services-grid,
   .footer__grid {
     grid-template-columns: 1fr;
   }

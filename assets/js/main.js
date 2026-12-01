@@ -149,31 +149,9 @@ function initAnimations() {
           }
         });
       });
-
-      // Cards de serviço em cascata
-      const serviceCards = document.querySelectorAll('.gs-stagger-card');
-      if (serviceCards.length) {
-        gsap.from(serviceCards, {
-          y: 24,
-          opacity: 0,
-          duration: 0.65,
-          stagger: 0.09,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-          scrollTrigger: {
-            trigger: '.services-grid',
-            start: 'top 84%',
-            once: true
-          }
-        });
-      }
     }
   });
 }
-
-// Dentro do document.addEventListener('DOMContentLoaded', () => { ... })
-// adicione esta linha:
-// initBikeButtonEffects();
 
 function initBikeButtonEffects() {
   if (typeof gsap === 'undefined') return;
