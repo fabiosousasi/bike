@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initAnimations();
   initBikeButtonEffects();
   initScrollBikeTrack();
+  initOfferVideoScroll();
 });
 
 function initCurrentYear() {
@@ -297,3 +298,28 @@ function initScrollBikeTrack() {
   // Recalcula o comprimento total depois que imagens e fontes carregarem
   window.addEventListener('load', () => ScrollTrigger.refresh());
 }
+
+function initOfferVideoScroll() {
+  if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+
+  const video = document.getElementById('offer-bike-video');
+  const section = document.getElementById('oferta-aro29');
+  if (!video || !section) return;
+
+  const mm = gsap.matchMedia();
+
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
+    ScrollTrigger.create({
+      trigger: section,
+      start: 'top 75%',
+      once: true,
+      onEnter: () => {
+        const playPromise = video.play();
+        if (playPromise !== undefined) {
+          playPromise.catch(() => {});
+        }
+      }
+    });
+  });
+}
+
