@@ -89,8 +89,108 @@ function initMobileMenu() {
 function initAnimations() {
   if (typeof gsap === 'undefined') return;
 
+  // Revelação suave de blocos e textos em cascata no scroll
   if (typeof ScrollTrigger !== 'undefined') {
-    gsap.registerPlugin(ScrollTrigger);
+    // 1. Cards e mídia (mantém a revelação limpa)
+    document.querySelectorAll('.gs-reveal').forEach((el) => {
+      // Evita animar duas vezes os blocos que já têm cascata de texto abaixo
+      if (el.matches('.offer-grid, .location__info')) return;
+
+      gsap.from(el, {
+        y: 24,
+        opacity: 0,
+        duration: 0.7,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 86%',
+          once: true
+        }
+      });
+    });
+
+    // 2. Faixa de confiança (4 itens em sequência rápida)
+    const trustItems = document.querySelectorAll('.trust-item');
+    if (trustItems.length) {
+      gsap.from(trustItems, {
+        y: 18,
+        opacity: 0,
+        duration: 0.55,
+        stagger: 0.08,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: '.trust-strip',
+          start: 'top 88%',
+          once: true
+        }
+      });
+    }
+
+    // 3. Textos e diferenciais da Oferta Aro 29
+    const offerTexts = document.querySelectorAll(
+      '#oferta-aro29 .offer-pill, #oferta-aro29 .offer-title, #oferta-aro29 .offer-subtitle, #oferta-aro29 .offer-copy, #oferta-aro29 .offer-pill-bar, #oferta-aro29 .offer-price-card'
+    );
+    if (offerTexts.length) {
+      gsap.from(offerTexts, {
+        y: 22,
+        opacity: 0,
+        duration: 0.65,
+        stagger: 0.07,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: '#oferta-aro29',
+          start: 'top 78%',
+          once: true
+        }
+      });
+    }
+
+    const offerFeats = document.querySelectorAll('.offer-feat');
+    if (offerFeats.length) {
+      gsap.from(offerFeats, {
+        y: 20,
+        scale: 0.96,
+        opacity: 0,
+        duration: 0.55,
+        stagger: 0.08,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: '.offer-features__grid',
+          start: 'top 86%',
+          once: true
+        }
+      });
+    }
+
+    // 4. Textos em cascata na Loja Online e na Localização
+    const textGroups = [
+      '.promo-banner__content > *',
+      '.location__info > .eyebrow, .location__info > .section-title, .location__info > .section-desc, .location__info .info-item, .location__actions'
+    ];
+
+    textGroups.forEach((selector) => {
+      const items = document.querySelectorAll(selector);
+      if (!items.length) return;
+
+      gsap.from(items, {
+        y: 22,
+        opacity: 0,
+        clipPath: 'inset(-10% -5% 100% -5%)',
+        duration: 0.68,
+        stagger: 0.08,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity,clipPath',
+        scrollTrigger: {
+          trigger: items[0].closest('section') || items[0],
+          start: 'top 82%',
+          once: true
+        }
+      });
+    });
   }
 
   // Usa gsap.matchMedia para respeitar usuários com movimento reduzido
@@ -110,7 +210,7 @@ function initAnimations() {
       });
     }
 
-        // Movimento contínuo sutil (Ken Burns) + Parallax no scroll e no mouse
+    // Movimento contínuo sutil (Ken Burns) + Parallax no scroll e no mouse
     const heroSection = document.querySelector('.hero');
     const heroBg = document.querySelector('.hero__bg-img');
 
@@ -287,7 +387,7 @@ function initOfferVideoScroll() {
       onEnter: () => {
         const playPromise = video.play();
         if (playPromise !== undefined) {
-          playPromise.catch(() => {});
+          playPromise.catch(() => { });
         }
       }
     });
