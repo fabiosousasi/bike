@@ -144,10 +144,22 @@
   </div>
 
   <main id="conteudo-principal">
-    <!-- PAGE HERO INTERNO -->
-    <section class="page-hero">
-      <div class="page-hero__glow" aria-hidden="true"></div>
-      <div class="container">
+    <!-- PAGE HERO INTERNO COM IMAGEM DE FUNDO -->
+    <section class="page-hero page-hero--media">
+      <div class="page-hero__media" aria-hidden="true">
+        <img
+          class="page-hero__bg-img"
+          src="assets/img/passeio-de-bike.avif"
+          alt=""
+          width="1920"
+          height="1080"
+          fetchpriority="high"
+          decoding="async"
+        >
+        <div class="page-hero__overlay"></div>
+      </div>
+
+      <div class="container page-hero__container">
         <nav class="breadcrumb hero-stagger" aria-label="Você está em">
           <a href="index.html">Compre sua Bike</a>
           <span aria-hidden="true">/</span>

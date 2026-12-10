@@ -313,6 +313,21 @@ function initBikeButtonEffects() {
         yTo(0);
       });
     });
+
+    // Movimento contínuo sutil nas páginas internas com banner de fundo
+    const pageHeroBg = document.querySelector('.page-hero__bg-img');
+    if (pageHeroBg) {
+      gsap.set(pageHeroBg, { scale: 1.05 });
+
+      gsap.to(pageHeroBg, {
+        scale: 1.1,
+        xPercent: -1.2,
+        duration: 9,
+        ease: 'sine.inOut',
+        repeat: -1,
+        yoyo: true
+      });
+    }
   });
 }
 
