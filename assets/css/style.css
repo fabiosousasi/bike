@@ -1583,6 +1583,63 @@ p {
 }
 
 /* ==========================================================================
+   AVISO DE TEMPLATE DEMONSTRATIVO (CANTO INFERIOR ESQUERDO)
+   ========================================================================== */
+.demo-notice {
+  position: fixed;
+  left: 22px;
+  bottom: 22px;
+  z-index: 89;
+  max-width: 410px;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.95rem 1.15rem;
+  border-radius: var(--radius-md);
+  background: rgba(15, 23, 42, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #E2E8F0;
+  box-shadow: var(--shadow-lg);
+  transition: transform 280ms var(--ease-out-expo), opacity 240ms var(--ease-out-quint);
+}
+
+.demo-notice.is-hidden {
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+}
+
+.demo-notice__text {
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: #CBD5E1;
+}
+
+.demo-notice__btn {
+  flex-shrink: 0;
+  padding: 0.5rem 0.9rem;
+  border-radius: 9px;
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  background: var(--color-yellow);
+  color: var(--color-asphalt);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease-out-quint), transform 140ms var(--ease-out-quint);
+}
+
+.demo-notice__btn:hover {
+  background: var(--color-yellow-hover);
+}
+
+.demo-notice__btn:active {
+  transform: scale(0.96);
+}
+
+/* ==========================================================================
    RESPONSIVIDADE
    ========================================================================== */
 @media (max-width: 1080px) {
@@ -1681,6 +1738,15 @@ p {
   .offer-feat:not(:last-child)::after,
   .offer-price-divider {
     display: none;
+  }
+
+    .demo-notice {
+    left: 14px;
+    right: 76px;
+    bottom: 16px;
+    max-width: none;
+    padding: 0.8rem 0.95rem;
+    gap: 0.75rem;
   }
 }
 

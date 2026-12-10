@@ -11,7 +11,27 @@ document.addEventListener('DOMContentLoaded', () => {
   initBikeButtonEffects();
   initScrollBikeTrack();
   initOfferVideoScroll();
+  initDemoNotice();
 });
+
+function initDemoNotice() {
+  const notice = document.getElementById('demo-notice');
+  const closeBtn = document.getElementById('demo-notice-close');
+  if (!notice || !closeBtn) return;
+
+  const storageKey = 'doctorbike_demo_notice_dismissed';
+
+  if (sessionStorage.getItem(storageKey) === '1') {
+    notice.remove();
+    return;
+  }
+
+  closeBtn.addEventListener('click', () => {
+    notice.classList.add('is-hidden');
+    sessionStorage.setItem(storageKey, '1');
+    setTimeout(() => notice.remove(), 300);
+  });
+}
 
 function initCurrentYear() {
   const yearEl = document.getElementById('current-year');
