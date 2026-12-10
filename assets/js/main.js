@@ -12,6 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollBikeTrack();
   initOfferVideoScroll();
   initDemoNotice();
+  initCounters();
 });
 
 function initDemoNotice() {
@@ -409,6 +410,38 @@ function initOfferVideoScroll() {
         if (playPromise !== undefined) {
           playPromise.catch(() => { });
         }
+      }
+    });
+  });
+}
+
+function initCounters() {
+  if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+
+  const counters = document.querySelectorAll('[data-count-target]');
+  if (!counters.length) return;
+
+  const formatNumber = (val) => Math.round(val).toLocaleString('pt-BR');
+
+  counters.forEach((el) => {
+    const target = Number(el.dataset.countTarget || 0);
+    const prefix = el.dataset.countPrefix || '';
+    const suffix = el.dataset.countSuffix || '';
+    const state = { val: 0 };
+
+    ScrollTrigger.create({
+      trigger: el,
+      start: 'top 88%',
+      once: true,
+      onEnter: () => {
+        gsap.to(state, {
+          val: target,
+          duration: 1.4,
+          ease: 'power2.out',
+          onUpdate: () => {
+            el.textContent = `${prefix}${formatNumber(state.val)}${suffix}`;
+          }
+        });
       }
     });
   });
