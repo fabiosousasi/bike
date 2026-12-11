@@ -14,6 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initDemoNotice();
   initCounters();
   initTrailPillars();
+  initContactForm();
 });
 
 function initDemoNotice() {
@@ -586,5 +587,78 @@ function initTrailPillars() {
         once: true
       }
     });
+  });
+}
+
+function initContactForm() {
+  const form = document.getElementById('contact-form');
+  if (!form) return;
+
+  const phoneInput = document.getElementById('telefone');
+  const feedback = document.getElementById('form-feedback');
+  const submitBtn = document.getElementById('contact-submit-btn');
+  const btnLabel = submitBtn?.querySelector('.btn__label');
+
+  // Máscara automática para telefone/WhatsApp BR
+  if (phoneInput) {
+    phoneInput.addEventListener('input', (event) => {
+      const digits = event.target.value.replace(/\D/g, '').slice(0, 11);
+      if (digits.length <= 2) {
+        event.target.value = digits.length ? `(${digits}` : '';
+      } else if (digits.length <= 6) {
+        event.target.value = `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
+      } else if (digits.length <= 10) {
+        event.target.value = `(${digits.slice(0, 2)}) ${digits.slice(2, 6)}-${digits.slice(6)}`;
+      } else {
+        event.target.value = `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
+      }
+    });
+  }
+
+  const showFeedback = (type, text) => {
+    if (!feedback) return;
+    feedback.hidden = false;
+    feedback.className = `form-feedback ${type === 'success' ? 'is-success' : 'is-error'}`;
+    feedback.textContent = text;
+  };
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    if (!form.checkValidity()) {
+      const firstInvalid = form.querySelector(':invalid');
+      showFeedback('error', 'Por favor, preencha todos os campos obrigatórios corretamente.');
+      firstInvalid?.focus();
+      return;
+    }
+
+    if (submitBtn) submitBtn.disabled = true;
+    if (btnLabel) btnLabel.textContent = 'Enviando...';
+    if (feedback) feedback.hidden = true;
+
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' }
+      });
+
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok || !data.ok) {
+        throw new Error(data.message || 'Erro ao enviar mensagem.');
+      }
+
+      showFeedback('success', data.message || 'Mensagem enviada com sucesso!');
+      form.reset();
+    } catch (error) {
+      showFeedback(
+        'error',
+        error.message || 'Não foi possível concluir o envio. Tente novamente ou chame no WhatsApp.'
+      );
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+      if (btnLabel) btnLabel.textContent = 'Enviar Mensagem';
+    }
   });
 }

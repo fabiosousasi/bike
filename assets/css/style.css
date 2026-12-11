@@ -2412,6 +2412,262 @@ p {
   }
 }
 
+/* ==========================================================================
+   FALE CONOSCO (CANAIS DIRETOS + FORMULÁRIO)
+   ========================================================================== */
+.contact-layout {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: clamp(2rem, 4vw, 3.75rem);
+  align-items: start;
+}
+
+.contact-cards {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--color-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.25rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform 220ms var(--ease-out-quint),
+              border-color 220ms var(--ease-out-quint),
+              box-shadow 220ms var(--ease-out-quint);
+}
+
+.contact-card--whatsapp:hover {
+  transform: translateY(-2px);
+  border-color: rgba(22, 163, 74, 0.45);
+  box-shadow: var(--shadow-md);
+}
+
+.contact-card__icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(22, 163, 74, 0.12);
+  color: var(--color-green);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.contact-card__icon--blue {
+  background: rgba(11, 94, 215, 0.1);
+  color: var(--color-blue);
+}
+
+.contact-card__icon--yellow {
+  background: rgba(250, 204, 21, 0.22);
+  color: var(--color-asphalt);
+}
+
+.contact-card__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.contact-card__tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-green);
+  margin-bottom: 0.15rem;
+}
+
+.contact-card__body strong {
+  display: block;
+  font-size: 0.98rem;
+  color: var(--color-asphalt);
+  margin-bottom: 0.15rem;
+}
+
+.contact-card__body span,
+.contact-card__body small {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.contact-card__body a:hover {
+  color: var(--color-blue);
+  text-decoration: underline;
+}
+
+.contact-card__arrow {
+  font-weight: 800;
+  color: var(--color-green);
+  transition: transform 200ms var(--ease-out-quint);
+}
+
+.contact-card--whatsapp:hover .contact-card__arrow {
+  transform: translateX(4px);
+}
+
+/* Card do Formulário */
+.contact-form-card {
+  background: var(--color-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.65rem, 3.5vw, 2.5rem);
+  box-shadow: var(--shadow-md);
+}
+
+.contact-form-card__header {
+  margin-bottom: 1.65rem;
+}
+
+.contact-form-card__header h3 {
+  font-size: 1.55rem;
+  color: var(--color-asphalt);
+  margin-bottom: 0.35rem;
+}
+
+.contact-form-card__header p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.contact-form {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.form-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.form-group label {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--color-asphalt);
+}
+
+.form-group label span {
+  color: var(--color-blue);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  color: var(--text-main);
+  background: var(--color-offwhite);
+  border: 1.5px solid rgba(15, 23, 42, 0.14);
+  border-radius: 11px;
+  padding: 0.78rem 0.95rem;
+  transition: border-color 160ms var(--ease-out-quint),
+              background-color 160ms var(--ease-out-quint),
+              box-shadow 160ms var(--ease-out-quint);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #94A3B8;
+}
+
+.form-group input:hover,
+.form-group select:hover,
+.form-group textarea:hover {
+  border-color: rgba(11, 94, 215, 0.38);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  background: var(--color-white);
+  border-color: var(--color-blue);
+  box-shadow: 0 0 0 3px rgba(11, 94, 215, 0.14);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 112px;
+}
+
+.form-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.form-check input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--color-blue);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.form-check label {
+  font-size: 0.83rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.form-feedback {
+  padding: 0.85rem 1rem;
+  border-radius: 11px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.form-feedback.is-success {
+  background: rgba(22, 163, 74, 0.1);
+  border: 1px solid rgba(22, 163, 74, 0.35);
+  color: #15803D;
+}
+
+.form-feedback.is-error {
+  background: rgba(220, 38, 38, 0.08);
+  border: 1px solid rgba(220, 38, 38, 0.3);
+  color: #B91C1C;
+}
+
+@media (max-width: 960px) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Respeito a preferência de movimento reduzido */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
