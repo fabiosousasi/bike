@@ -344,7 +344,6 @@ function initScrollBikeTrack() {
 
   if (!fill || !bike) return;
 
-  // Mostra a bike assim que o usuário começa a rolar a página
   const toggleVisibility = () => {
     track.classList.toggle('is-visible', window.scrollY > 12);
   };
@@ -358,9 +357,10 @@ function initScrollBikeTrack() {
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: document.documentElement,
-        start: 'top top',
-        end: 'bottom bottom',
+        start: 0,
+        end: () => ScrollTrigger.maxScroll(window),
         scrub: 0.25,
+        refreshPriority: -1,
         invalidateOnRefresh: true
       }
     });
@@ -385,21 +385,21 @@ function initScrollBikeTrack() {
       );
   });
 
-  // Para quem usa movimento reduzido: mantém apenas a barra de progresso limpa
   mm.add('(prefers-reduced-motion: reduce)', () => {
     gsap.to(fill, {
       scaleX: 1,
       ease: 'none',
       scrollTrigger: {
         trigger: document.documentElement,
-        start: 'top top',
-        end: 'bottom bottom',
-        scrub: true
+        start: 0,
+        end: () => ScrollTrigger.maxScroll(window),
+        scrub: true,
+        refreshPriority: -1,
+        invalidateOnRefresh: true
       }
     });
   });
 
-  // Recalcula o comprimento total depois que imagens e fontes carregarem
   window.addEventListener('load', () => ScrollTrigger.refresh());
 }
 
