@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initOfferVideoScroll();
   initDemoNotice();
   initCounters();
+  initTrailPillars();
 });
 
 function initDemoNotice() {
@@ -249,6 +250,21 @@ function initAnimations() {
         yoyo: true
       });
 
+      // Movimento contínuo sutil nas páginas internas com banner de fundo
+    const pageHeroBg = document.querySelector('.page-hero__bg-img');
+    if (pageHeroBg) {
+      gsap.set(pageHeroBg, { scale: 1.05 });
+
+      gsap.to(pageHeroBg, {
+        scale: 1.1,
+        xPercent: -1.2,
+        duration: 9,
+        ease: 'sine.inOut',
+        repeat: -1,
+        yoyo: true
+      });
+    }
+
       // 2. Parallax vertical ao rolar a página
       if (typeof ScrollTrigger !== 'undefined') {
         gsap.to(heroBg, {
@@ -313,27 +329,8 @@ function initBikeButtonEffects() {
         yTo(0);
       });
     });
-
-    // Movimento contínuo sutil nas páginas internas com banner de fundo
-    const pageHeroBg = document.querySelector('.page-hero__bg-img');
-    if (pageHeroBg) {
-      gsap.set(pageHeroBg, { scale: 1.05 });
-
-      gsap.to(pageHeroBg, {
-        scale: 1.1,
-        xPercent: -1.2,
-        duration: 9,
-        ease: 'sine.inOut',
-        repeat: -1,
-        yoyo: true
-      });
-    }
   });
 }
-
-// Dentro do document.addEventListener('DOMContentLoaded', () => { ... })
-// adicione esta linha:
-// initScrollBikeTrack();
 
 function initScrollBikeTrack() {
   if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
@@ -457,6 +454,116 @@ function initCounters() {
             el.textContent = `${prefix}${formatNumber(state.val)}${suffix}`;
           }
         });
+      }
+    });
+  });
+}
+
+function initTrailPillars() {
+  if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+
+  const section = document.getElementById('nossa-historia');
+  const stage = document.getElementById('history-trail-stage');
+  const path = document.getElementById('history-trail-active');
+  const runner = document.getElementById('history-trail-wheel');
+  const cards = Array.from(document.querySelectorAll('.history-feat-card'));
+
+  if (!section || !stage || !path || !runner || !cards.length) return;
+
+  const mm = gsap.matchMedia();
+
+  // DESKTOP: Trava a seção (pin), desenha a trilha em S com a roda e revela cada card no seu ponto
+  mm.add('(prefers-reduced-motion: no-preference) and (min-width: 1081px)', () => {
+    const wheelSvg = runner.querySelector('.history-trail-wheel__svg');
+    const totalLength = path.getTotalLength();
+
+    path.style.strokeDasharray = `${totalLength}`;
+    path.style.strokeDashoffset = `${totalLength}`;
+
+    // Garante que os 3 cards comecem invisíveis antes da roda chegar neles
+    gsap.set(cards, { opacity: 0, y: 26, scale: 0.96 });
+
+    const updateRunnerPosition = (progress) => {
+      const clamped = Math.max(0, Math.min(1, progress));
+      const drawLength = totalLength * clamped;
+      path.style.strokeDashoffset = `${totalLength - drawLength}`;
+
+      const pt = path.getPointAtLength(drawLength);
+      const x = (pt.x / 360) * stage.clientWidth;
+      const y = (pt.y / 540) * stage.clientHeight;
+
+      gsap.set(runner, { x, y });
+      if (wheelSvg) {
+        gsap.set(wheelSvg, { rotation: clamped * 1260 });
+      }
+    };
+
+    updateRunnerPosition(0);
+
+    const state = { progress: 0 };
+
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: section,
+        start: 'top 68px',
+        end: '+=1300',
+        pin: true,
+        pinSpacing: true,
+        scrub: 0.4,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
+        onRefresh: () => updateRunnerPosition(state.progress)
+      }
+    });
+
+    // 0 -> 1: Desenha toda a linha em S e move/gira a roda do topo até o fim da seção
+    tl.to(
+      state,
+      {
+        progress: 1,
+        duration: 1,
+        ease: 'none',
+        onUpdate: () => updateRunnerPosition(state.progress)
+      },
+      0
+    );
+
+    // Cada card aparece suavemente no momento em que a roda passa pela altura dele
+    const cardWindows = [
+      { start: 0.10, dur: 0.24 }, // 1º card: DNA do Pedal
+      { start: 0.38, dur: 0.24 }, // 2º card: Precisão Técnica
+      { start: 0.66, dur: 0.22 }  // 3º card: Foco no Ciclista
+    ];
+
+    cards.forEach((card, idx) => {
+      const win = cardWindows[idx] || { start: idx * 0.28, dur: 0.22 };
+      tl.to(
+        card,
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: win.dur,
+          ease: 'power2.out'
+        },
+        win.start
+      );
+    });
+  });
+
+  // TABLET / MOBILE: Sem pin para não travar a rolagem no touch; cards surgem em cascata
+  mm.add('(prefers-reduced-motion: no-preference) and (max-width: 1080px)', () => {
+    gsap.from(cards, {
+      y: 20,
+      opacity: 0,
+      duration: 0.6,
+      stagger: 0.14,
+      ease: 'power3.out',
+      clearProps: 'transform,opacity',
+      scrollTrigger: {
+        trigger: stage,
+        start: 'top 84%',
+        once: true
       }
     });
   });
