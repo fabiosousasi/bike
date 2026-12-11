@@ -985,6 +985,11 @@ p {
   padding-bottom: clamp(2.75rem, 5vw, 4rem);
 }
 
+.offer-left,
+.offer-right {
+  min-width: 0;
+}
+
 /* Coluna Esquerda */
 .offer-bike-stage {
   position: relative;
@@ -2358,6 +2363,39 @@ p {
   .offer-feat:not(:last-child)::after,
   .offer-price-divider {
     display: none;
+  }
+
+  .btn {
+    white-space: normal;
+    text-align: center;
+    line-height: 1.25;
+  }
+
+  .offer-whatsapp-btn {
+    padding-inline: 1.1rem;
+    font-size: 0.95rem;
+  }
+
+  .offer-pill-bar {
+    max-width: 100%;
+    font-size: 0.8rem;
+    padding: 0.42rem 0.95rem;
+    border-radius: 14px;
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  .offer-pill-bar--timer {
+    display: flex;
+    width: fit-content;
+    margin-inline: auto;
+    margin-bottom: -0.75rem;
+  }
+
+  .offer-price-card {
+    flex-direction: column;
+    padding: 1.5rem 1rem 1.25rem;
+    gap: 0.9rem;
   }
 
   .demo-notice {
