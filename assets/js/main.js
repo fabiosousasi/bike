@@ -280,6 +280,26 @@ function initAnimations() {
       }
     }
 
+    // Parallax sutil nos equipamentos 3D do CTA
+    const ctaGear = document.querySelector('.cta-box-dark__gear-img');
+    if (ctaGear) {
+      gsap.fromTo(
+        ctaGear,
+        { y: 18, scale: 0.97 },
+        {
+          y: -16,
+          scale: 1.02,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.cta-box-dark--popout',
+            start: 'top 85%',
+            end: 'bottom 20%',
+            scrub: 0.4
+          }
+        }
+      );
+    }
+
   });
 }
 
