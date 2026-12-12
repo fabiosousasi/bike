@@ -17,6 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initContactForm();
   initShopFilters();
   initFaqAccordion();
+  initShopShowcase();
 });
 
 function initDemoNotice() {
@@ -727,4 +728,96 @@ function initFaqAccordion() {
       trigger.setAttribute('aria-expanded', String(isOpen));
     });
   });
+}
+
+function initShopShowcase() {
+  const showcase = document.getElementById('shop-showcase');
+  if (!showcase || typeof gsap === 'undefined') return;
+
+  if (typeof ScrollTrigger !== 'undefined') {
+    gsap.registerPlugin(ScrollTrigger);
+  }
+
+  const mm = gsap.matchMedia();
+
+  mm.add(
+    {
+      isDesktop: '(min-width: 769px)',
+      isMobile: '(max-width: 768px)',
+      reduceMotion: '(prefers-reduced-motion: reduce)'
+    },
+    (context) => {
+      const { isDesktop, reduceMotion } = context.conditions;
+      const items = Array.from(showcase.querySelectorAll('.shop-showcase__item'));
+      if (!items.length) return;
+
+      if (reduceMotion) {
+        gsap.set(items, { opacity: 1, clearProps: 'transform' });
+        return;
+      }
+
+      const spreadX = isDesktop ? 75 : 38;
+      const spreadY = isDesktop ? 52 : 28;
+
+      // Direção de entrada individual para cada peça formar a composição
+      const entryVectors = {
+        'shop-showcase__item--bike': { x: 0, y: spreadY, rotation: 0, scale: 0.9, delay: 0 },
+        'shop-showcase__item--farol': { x: -spreadX, y: -spreadY, rotation: -14, scale: 0.84, delay: 0.12 },
+        'shop-showcase__item--capacete': { x: spreadX, y: -spreadY, rotation: 14, scale: 0.84, delay: 0.2 },
+        'shop-showcase__item--bomba': { x: -spreadX * 1.1, y: spreadY, rotation: -12, scale: 0.84, delay: 0.28 },
+        'shop-showcase__item--garrafa': { x: spreadX * 1.1, y: spreadY, rotation: 12, scale: 0.84, delay: 0.36 }
+      };
+
+      const startFloating = (el) => {
+        const floatY = parseFloat(el.dataset.floatY || '-10');
+        const floatRot = parseFloat(el.dataset.floatRot || '1.5');
+        const floatDur = parseFloat(el.dataset.floatDur || '2.8');
+
+        gsap.to(el, {
+          y: floatY,
+          rotation: floatRot,
+          duration: floatDur,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut'
+        });
+      };
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: showcase,
+          start: 'top 84%',
+          once: true
+        }
+      });
+
+      items.forEach((item) => {
+        const key = Object.keys(entryVectors).find((cls) => item.classList.contains(cls));
+        const fromVars = entryVectors[key] || { x: 0, y: 35, rotation: 0, scale: 0.9, delay: 0 };
+
+        gsap.set(item, {
+          opacity: 0,
+          x: fromVars.x,
+          y: fromVars.y,
+          rotation: fromVars.rotation,
+          scale: fromVars.scale
+        });
+
+        tl.to(
+          item,
+          {
+            opacity: 1,
+            x: 0,
+            y: 0,
+            rotation: 0,
+            scale: 1,
+            duration: 0.85,
+            ease: 'power3.out',
+            onComplete: () => startFloating(item)
+          },
+          fromVars.delay
+        );
+      });
+    }
+  );
 }
