@@ -15,6 +15,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initCounters();
   initTrailPillars();
   initContactForm();
+  initShopFilters();
+  initFaqAccordion();
 });
 
 function initDemoNotice() {
@@ -660,5 +662,69 @@ function initContactForm() {
       if (submitBtn) submitBtn.disabled = false;
       if (btnLabel) btnLabel.textContent = 'Enviar Mensagem';
     }
+  });
+}
+
+function initShopFilters() {
+  const filterButtons = document.querySelectorAll('.shop-filter-btn');
+  const cards = Array.from(document.querySelectorAll('.product-card'));
+  const countEl = document.getElementById('shop-count');
+
+  if (!filterButtons.length || !cards.length) return;
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const selected = btn.dataset.filter || 'all';
+
+      filterButtons.forEach((item) => {
+        const active = item === btn;
+        item.classList.toggle('is-active', active);
+        item.setAttribute('aria-pressed', String(active));
+      });
+
+      const visibleCards = [];
+
+      cards.forEach((card) => {
+        const match = selected === 'all' || card.dataset.category === selected;
+        card.hidden = !match;
+        if (match) visibleCards.push(card);
+      });
+
+      if (countEl) {
+        const total = visibleCards.length;
+        countEl.textContent =
+          total === 1 ? 'Exibindo 1 produto' : `Exibindo ${total} produtos`;
+      }
+
+      if (typeof gsap !== 'undefined' && visibleCards.length) {
+        gsap.fromTo(
+          visibleCards,
+          { y: 14, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.38,
+            stagger: 0.04,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity'
+          }
+        );
+      }
+    });
+  });
+}
+
+function initFaqAccordion() {
+  const triggers = document.querySelectorAll('.faq-item__trigger');
+  if (!triggers.length) return;
+
+  triggers.forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const item = trigger.closest('.faq-item');
+      if (!item) return;
+
+      const isOpen = item.classList.toggle('is-open');
+      trigger.setAttribute('aria-expanded', String(isOpen));
+    });
   });
 }
