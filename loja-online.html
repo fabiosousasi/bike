@@ -437,7 +437,7 @@
             </div>
           </div>
 
-          <div class="shop-toolbar">
+                    <div class="shop-toolbar">
             <div class="shop-filters" role="toolbar" aria-label="Filtrar acessórios por categoria">
               <button type="button" class="shop-filter-btn is-active" data-filter="all" aria-pressed="true">
                 Todos
@@ -455,37 +455,34 @@
                 Conforto
               </button>
             </div>
-            <p class="shop-count" id="shop-count" aria-live="polite">Exibindo 8 produtos</p>
+
+            <div class="shop-toolbar__right">
+              <p class="shop-count" id="shop-count" aria-live="polite">Exibindo 1–16 de 20 produtos</p>
+              <label for="shop-sort" class="sr-only">Ordenar por preço</label>
+              <select id="shop-sort" class="shop-sort-select">
+                <option value="default" selected>Ordenar por preço</option>
+                <option value="asc">Menor preço</option>
+                <option value="desc">Maior preço</option>
+              </select>
+            </div>
           </div>
         </div>
 
-        <div class="product-grid" id="product-grid">
-          <!-- Produto 1: Capacete -->
-          <article class="product-card gs-reveal" data-category="seguranca">
+                <div class="product-grid" id="product-grid">
+          <!-- Produto 1 -->
+          <article class="product-card gs-reveal" data-category="seguranca" data-price="149.90">
             <div class="product-card__media">
               <span class="product-card__badge product-card__badge--yellow">Mais Vendido</span>
-              <!-- Substitua o SVG abaixo pela tag <img> do produto real em assets/img/ quando desejar -->
-              <svg class="product-card__art" viewBox="0 0 220 150" fill="none" aria-hidden="true">
-                <ellipse cx="110" cy="128" rx="64" ry="10" fill="rgba(15,23,42,0.12)"/>
-                <path d="M46 92C46 53 74 28 112 28C149 28 176 52 178 88C178 94 173 98 167 98H54C49 98 46 95 46 92Z" fill="#0B5ED7"/>
-                <path d="M52 84C68 74 128 72 176 85L174 96H52V84Z" fill="#0F172A"/>
-                <path d="M148 82L186 89L181 97L144 93Z" fill="#FACC15"/>
-                <path d="M74 47C88 41 106 41 118 47" stroke="#FACC15" stroke-width="5" stroke-linecap="round"/>
-                <path d="M126 52C139 54 150 60 157 69" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" opacity="0.85"/>
-                <path d="M84 98L96 121L114 98" stroke="#1E293B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
+              <img class="product-card__img" src="assets/img/produto-capacete-mtb.avif" alt="Capacete MTB Ventilado Pro com Viseira" width="400" height="300" loading="lazy" decoding="async">
             </div>
-
             <div class="product-card__body">
               <span class="product-card__cat">Segurança</span>
               <h3>Capacete MTB Ventilado Pro com Viseira</h3>
               <p class="product-card__compat">Ajuste giratório 56–61 cm · 18 entradas de ar</p>
-
               <div class="product-card__price">
                 <strong>R$ 149,90</strong>
                 <span>ou 3x de R$ 49,96 sem juros</span>
               </div>
-
               <div class="product-card__actions">
                 <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn--blue btn--full">
                   <span>Comprar na Loja Oficial</span>
@@ -494,48 +491,24 @@
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                   </span>
                 </a>
-                <a href="#" target="_blank" rel="noopener noreferrer" class="product-card__wa-link">
-                  Confirmar tamanho no WhatsApp
-                </a>
               </div>
             </div>
           </article>
 
-          <!-- Produto 2: Kit Farol LED -->
-          <article class="product-card gs-reveal" data-category="iluminacao">
+          <!-- Produto 2 -->
+          <article class="product-card gs-reveal" data-category="iluminacao" data-price="89.90">
             <div class="product-card__media">
               <span class="product-card__badge product-card__badge--blue">Kit Completo</span>
-              <svg class="product-card__art" viewBox="0 0 220 150" fill="none" aria-hidden="true">
-                <ellipse cx="110" cy="128" rx="66" ry="10" fill="rgba(15,23,42,0.12)"/>
-                <!-- Feixe de luz -->
-                <path d="M132 52L194 34V88L132 72Z" fill="url(#beamGrad)" opacity="0.7"/>
-                <defs>
-                  <linearGradient id="beamGrad" x1="132" y1="61" x2="194" y2="61" gradientUnits="userSpaceOnUse">
-                    <stop stop-color="#FACC15" stop-opacity="0.75"/>
-                    <stop offset="1" stop-color="#FACC15" stop-opacity="0"/>
-                  </linearGradient>
-                </defs>
-                <!-- Farol dianteiro -->
-                <rect x="64" y="44" width="72" height="36" rx="10" fill="#0F172A"/>
-                <rect x="128" y="48" width="8" height="28" rx="4" fill="#FACC15"/>
-                <rect x="76" y="40" width="24" height="6" rx="3" fill="#0B5ED7"/>
-                <path d="M88 80V104M76 104H100" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
-                <!-- Lanterna traseira -->
-                <rect x="34" y="72" width="20" height="34" rx="7" fill="#DC2626"/>
-                <rect x="38" y="78" width="12" height="22" rx="4" fill="#FCA5A5" opacity="0.75"/>
-              </svg>
+              <img class="product-card__img" src="assets/img/produto-kit-farol.avif" alt="Kit Farol LED USB 800lm + Lanterna Traseira" width="400" height="300" loading="lazy" decoding="async">
             </div>
-
             <div class="product-card__body">
               <span class="product-card__cat">Iluminação</span>
               <h3>Kit Farol LED USB 800lm + Lanterna Traseira</h3>
               <p class="product-card__compat">Recarregável USB-C · Resistente à chuva (IPX5)</p>
-
               <div class="product-card__price">
                 <strong>R$ 89,90</strong>
                 <span>à vista no Pix ou cartão</span>
               </div>
-
               <div class="product-card__actions">
                 <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn--blue btn--full">
                   <span>Comprar na Loja Oficial</span>
@@ -544,43 +517,24 @@
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                   </span>
                 </a>
-                <a href="#" target="_blank" rel="noopener noreferrer" class="product-card__wa-link">
-                  Tirar dúvida de compatibilidade
-                </a>
               </div>
             </div>
           </article>
 
-          <!-- Produto 3: Bomba Portátil -->
-          <article class="product-card gs-reveal" data-category="manutencao">
+          <!-- Produto 3 -->
+          <article class="product-card gs-reveal" data-category="manutencao" data-price="74.90">
             <div class="product-card__media">
               <span class="product-card__badge product-card__badge--dark">Essencial</span>
-              <svg class="product-card__art" viewBox="0 0 220 150" fill="none" aria-hidden="true">
-                <ellipse cx="110" cy="128" rx="66" ry="10" fill="rgba(15,23,42,0.12)"/>
-                <!-- Corpo da bomba -->
-                <rect x="52" y="64" width="96" height="22" rx="8" fill="#0B5ED7"/>
-                <rect x="148" y="68" width="28" height="14" rx="4" fill="#94A3B8"/>
-                <!-- Empunhadura T -->
-                <rect x="172" y="50" width="12" height="50" rx="6" fill="#0F172A"/>
-                <!-- Manômetro -->
-                <circle cx="72" cy="52" r="14" fill="#FFFFFF" stroke="#0F172A" stroke-width="4"/>
-                <path d="M72 52L78 46" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round"/>
-                <!-- Mangueira -->
-                <path d="M52 75C34 75 34 104 58 104H92" stroke="#0F172A" stroke-width="4.5" stroke-linecap="round"/>
-                <rect x="90" y="99" width="14" height="10" rx="3" fill="#FACC15"/>
-              </svg>
+              <img class="product-card__img" src="assets/img/produto-bomba-portatil.avif" alt="Bomba Portátil Alumínio com Manômetro 120 PSI" width="400" height="300" loading="lazy" decoding="async">
             </div>
-
             <div class="product-card__body">
               <span class="product-card__cat">Manutenção</span>
               <h3>Bomba Portátil Alumínio com Manômetro 120 PSI</h3>
               <p class="product-card__compat">Bico fino (Presta) e grosso (Schrader) + suporte</p>
-
               <div class="product-card__price">
                 <strong>R$ 74,90</strong>
                 <span>à vista no Pix ou cartão</span>
               </div>
-
               <div class="product-card__actions">
                 <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn--blue btn--full">
                   <span>Comprar na Loja Oficial</span>
@@ -589,41 +543,24 @@
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                   </span>
                 </a>
-                <a href="#" target="_blank" rel="noopener noreferrer" class="product-card__wa-link">
-                  Tirar dúvida de compatibilidade
-                </a>
               </div>
             </div>
           </article>
 
-          <!-- Produto 4: Canivete Multiferramentas -->
-          <article class="product-card gs-reveal" data-category="manutencao">
+          <!-- Produto 4 -->
+          <article class="product-card gs-reveal" data-category="manutencao" data-price="69.90">
             <div class="product-card__media">
               <span class="product-card__badge product-card__badge--yellow">Oficina no Bolso</span>
-              <svg class="product-card__art" viewBox="0 0 220 150" fill="none" aria-hidden="true">
-                <ellipse cx="110" cy="128" rx="58" ry="10" fill="rgba(15,23,42,0.12)"/>
-                <!-- Hastes metálicas abertas -->
-                <path d="M90 62L62 34L70 28L98 56" fill="#64748B"/>
-                <path d="M110 56V24H120V56" fill="#94A3B8"/>
-                <path d="M130 62L158 34L150 28L122 56" fill="#64748B"/>
-                <!-- Corpo central -->
-                <rect x="76" y="54" width="68" height="44" rx="14" fill="#0F172A"/>
-                <rect x="84" y="62" width="52" height="28" rx="9" fill="#0B5ED7"/>
-                <circle cx="94" cy="76" r="4" fill="#FACC15"/>
-                <circle cx="126" cy="76" r="4" fill="#FACC15"/>
-              </svg>
+              <img class="product-card__img" src="assets/img/produto-canivete-16.avif" alt="Canivete Multiferramentas 16 em 1 Aço Cromo" width="400" height="300" loading="lazy" decoding="async">
             </div>
-
             <div class="product-card__body">
               <span class="product-card__cat">Manutenção</span>
               <h3>Canivete Multiferramentas 16 em 1 Aço Cromo</h3>
               <p class="product-card__compat">Chaves Allen, Torx, fenda e extrator de corrente</p>
-
               <div class="product-card__price">
                 <strong>R$ 69,90</strong>
                 <span>à vista no Pix ou cartão</span>
               </div>
-
               <div class="product-card__actions">
                 <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn--blue btn--full">
                   <span>Comprar na Loja Oficial</span>
@@ -632,38 +569,24 @@
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                   </span>
                 </a>
-                <a href="#" target="_blank" rel="noopener noreferrer" class="product-card__wa-link">
-                  Tirar dúvida de compatibilidade
-                </a>
               </div>
             </div>
           </article>
 
-          <!-- Produto 5: Cadeado Cabo de Aço -->
-          <article class="product-card gs-reveal" data-category="seguranca">
+          <!-- Produto 5 -->
+          <article class="product-card gs-reveal" data-category="seguranca" data-price="59.90">
             <div class="product-card__media">
               <span class="product-card__badge product-card__badge--blue">Uso Urbano</span>
-              <svg class="product-card__art" viewBox="0 0 220 150" fill="none" aria-hidden="true">
-                <ellipse cx="110" cy="128" rx="60" ry="10" fill="rgba(15,23,42,0.12)"/>
-                <!-- Espiral cabo de aço -->
-                <circle cx="110" cy="68" r="36" stroke="#0F172A" stroke-width="10"/>
-                <circle cx="110" cy="68" r="28" stroke="#1E293B" stroke-width="6"/>
-                <!-- Cilindro da trava -->
-                <rect x="86" y="88" width="48" height="22" rx="11" fill="#0B5ED7"/>
-                <circle cx="122" cy="99" r="4.5" fill="#FACC15"/>
-              </svg>
+              <img class="product-card__img" src="assets/img/produto-cadeado-aco.avif" alt="Cadeado Cabo de Aço Revestido 12mm + Suporte" width="400" height="300" loading="lazy" decoding="async">
             </div>
-
             <div class="product-card__body">
               <span class="product-card__cat">Segurança</span>
               <h3>Cadeado Cabo de Aço Revestido 12mm + Suporte</h3>
               <p class="product-card__compat">1,20m anti-risco · 2 chaves + suporte de quadro</p>
-
               <div class="product-card__price">
                 <strong>R$ 59,90</strong>
                 <span>à vista no Pix ou cartão</span>
               </div>
-
               <div class="product-card__actions">
                 <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn--blue btn--full">
                   <span>Comprar na Loja Oficial</span>
@@ -672,39 +595,24 @@
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                   </span>
                 </a>
-                <a href="#" target="_blank" rel="noopener noreferrer" class="product-card__wa-link">
-                  Tirar dúvida de compatibilidade
-                </a>
               </div>
             </div>
           </article>
 
-          <!-- Produto 6: Lubrificante Cera Seca -->
-          <article class="product-card gs-reveal" data-category="manutencao">
+          <!-- Produto 6 -->
+          <article class="product-card gs-reveal" data-category="manutencao" data-price="34.90">
             <div class="product-card__media">
               <span class="product-card__badge product-card__badge--yellow">Mais Vendido</span>
-              <svg class="product-card__art" viewBox="0 0 220 150" fill="none" aria-hidden="true">
-                <ellipse cx="110" cy="128" rx="46" ry="9" fill="rgba(15,23,42,0.12)"/>
-                <!-- Bico aplicador -->
-                <path d="M104 22H116L120 44H100L104 22Z" fill="#FACC15"/>
-                <rect x="96" y="42" width="28" height="10" rx="4" fill="#0F172A"/>
-                <!-- Frasco -->
-                <rect x="88" y="52" width="44" height="66" rx="12" fill="#0B5ED7"/>
-                <rect x="94" y="66" width="32" height="34" rx="6" fill="#FFFFFF"/>
-                <path d="M110 73C110 73 102 82 102 87C102 91.4 105.6 95 110 95C114.4 95 118 91.4 118 87C118 82 110 73 110 73Z" fill="#0B5ED7"/>
-              </svg>
+              <img class="product-card__img" src="assets/img/produto-lubrificante-cera.avif" alt="Lubrificante de Corrente Cera Seca 120ml" width="400" height="300" loading="lazy" decoding="async">
             </div>
-
             <div class="product-card__body">
               <span class="product-card__cat">Manutenção</span>
               <h3>Lubrificante de Corrente Cera Seca 120ml</h3>
               <p class="product-card__compat">Não acumula poeira · Ideal para MTB, Aro 29 e Urbano</p>
-
               <div class="product-card__price">
                 <strong>R$ 34,90</strong>
                 <span>à vista no Pix ou cartão</span>
               </div>
-
               <div class="product-card__actions">
                 <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn--blue btn--full">
                   <span>Comprar na Loja Oficial</span>
@@ -713,40 +621,24 @@
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                   </span>
                 </a>
-                <a href="#" target="_blank" rel="noopener noreferrer" class="product-card__wa-link">
-                  Tirar dúvida de compatibilidade
-                </a>
               </div>
             </div>
           </article>
 
-          <!-- Produto 7: Caramanhola + Suporte -->
-          <article class="product-card gs-reveal" data-category="conforto">
+          <!-- Produto 7 -->
+          <article class="product-card gs-reveal" data-category="conforto" data-price="54.90">
             <div class="product-card__media">
               <span class="product-card__badge product-card__badge--dark">Hidratação</span>
-              <svg class="product-card__art" viewBox="0 0 220 150" fill="none" aria-hidden="true">
-                <ellipse cx="110" cy="128" rx="48" ry="9" fill="rgba(15,23,42,0.12)"/>
-                <!-- Bico e tampa -->
-                <rect x="103" y="20" width="14" height="10" rx="3" fill="#FACC15"/>
-                <rect x="92" y="30" width="36" height="12" rx="5" fill="#0F172A"/>
-                <!-- Garrafa -->
-                <rect x="88" y="42" width="44" height="74" rx="12" fill="#0B5ED7"/>
-                <rect x="88" y="64" width="44" height="22" fill="#FACC15"/>
-                <!-- Suporte envolvente -->
-                <path d="M84 54V112C84 116 87 119 91 119H129C133 119 136 116 136 112V54" stroke="#0F172A" stroke-width="5" stroke-linecap="round"/>
-              </svg>
+              <img class="product-card__img" src="assets/img/produto-caramanhola-kit.avif" alt="Kit Suporte + Caramanhola Térmica 750ml" width="400" height="300" loading="lazy" decoding="async">
             </div>
-
             <div class="product-card__body">
               <span class="product-card__cat">Conforto</span>
               <h3>Kit Suporte + Caramanhola Térmica 750ml</h3>
               <p class="product-card__compat">Furação padrão universal · Livre de BPA + parafusos</p>
-
               <div class="product-card__price">
                 <strong>R$ 54,90</strong>
                 <span>à vista no Pix ou cartão</span>
               </div>
-
               <div class="product-card__actions">
                 <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn--blue btn--full">
                   <span>Comprar na Loja Oficial</span>
@@ -754,41 +646,25 @@
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                   </span>
-                </a>
-                <a href="#" target="_blank" rel="noopener noreferrer" class="product-card__wa-link">
-                  Tirar dúvida de compatibilidade
                 </a>
               </div>
             </div>
           </article>
 
-          <!-- Produto 8: Bolsa de Selim -->
-          <article class="product-card gs-reveal" data-category="conforto">
+          <!-- Produto 8 -->
+          <article class="product-card gs-reveal" data-category="conforto" data-price="64.90">
             <div class="product-card__media">
               <span class="product-card__badge product-card__badge--blue">Praticidade</span>
-              <svg class="product-card__art" viewBox="0 0 220 150" fill="none" aria-hidden="true">
-                <ellipse cx="110" cy="128" rx="62" ry="10" fill="rgba(15,23,42,0.12)"/>
-                <!-- Alças de fixação -->
-                <rect x="78" y="34" width="12" height="20" rx="4" fill="#0B5ED7"/>
-                <rect x="132" y="38" width="12" height="18" rx="4" fill="#0B5ED7"/>
-                <!-- Corpo da bolsa -->
-                <path d="M56 54C56 48 61 44 67 44H154C162 44 168 50 168 58V84C168 96 158 106 146 106H84C68 106 56 94 56 78V54Z" fill="#0F172A"/>
-                <!-- Faixa refletiva e zíper -->
-                <path d="M64 74H160" stroke="#FACC15" stroke-width="4" stroke-linecap="round"/>
-                <rect x="62" y="64" width="8" height="20" rx="4" fill="#DC2626"/>
-              </svg>
+              <img class="product-card__img" src="assets/img/produto-bolsa-selim.avif" alt="Bolsa de Selim Impermeável 1,2L Engate Rápido" width="400" height="300" loading="lazy" decoding="async">
             </div>
-
             <div class="product-card__body">
               <span class="product-card__cat">Conforto</span>
               <h3>Bolsa de Selim Impermeável 1,2L Engate Rápido</h3>
               <p class="product-card__compat">Faixa refletiva traseira · Espaço para câmara reserva</p>
-
               <div class="product-card__price">
                 <strong>R$ 64,90</strong>
                 <span>à vista no Pix ou cartão</span>
               </div>
-
               <div class="product-card__actions">
                 <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn--blue btn--full">
                   <span>Comprar na Loja Oficial</span>
@@ -797,13 +673,325 @@
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                   </span>
                 </a>
-                <a href="#" target="_blank" rel="noopener noreferrer" class="product-card__wa-link">
-                  Tirar dúvida de compatibilidade
+              </div>
+            </div>
+          </article>
+
+          <!-- Produto 9 -->
+          <article class="product-card gs-reveal" data-category="seguranca" data-price="189.90">
+            <div class="product-card__media">
+              <span class="product-card__badge product-card__badge--dark">Linha Urbana</span>
+              <img class="product-card__img" src="assets/img/produto-capacete-urbano.avif" alt="Capacete Urbano Commuter com LED Traseiro" width="400" height="300" loading="lazy" decoding="async">
+            </div>
+            <div class="product-card__body">
+              <span class="product-card__cat">Segurança</span>
+              <h3>Capacete Urbano Commuter com LED Traseiro</h3>
+              <p class="product-card__compat">Sinalizador traseiro integrado · Ajuste 55–61 cm</p>
+              <div class="product-card__price">
+                <strong>R$ 189,90</strong>
+                <span>ou 3x de R$ 63,30 sem juros</span>
+              </div>
+              <div class="product-card__actions">
+                <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn--blue btn--full">
+                  <span>Comprar na Loja Oficial</span>
+                  <span class="btn__arrow-wrap" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Produto 10 -->
+          <article class="product-card gs-reveal" data-category="iluminacao" data-price="159.90">
+            <div class="product-card__media">
+              <span class="product-card__badge product-card__badge--yellow">Alta Potência</span>
+              <img class="product-card__img" src="assets/img/produto-farol-1200lm.avif" alt="Farol Dianteiro Alumínio 1200 Lumens USB-C" width="400" height="300" loading="lazy" decoding="async">
+            </div>
+            <div class="product-card__body">
+              <span class="product-card__cat">Iluminação</span>
+              <h3>Farol Dianteiro Alumínio 1200 Lumens USB-C</h3>
+              <p class="product-card__compat">Corpo em alumínio CNC · 5 modos + indicador de carga</p>
+              <div class="product-card__price">
+                <strong>R$ 159,90</strong>
+                <span>ou 3x de R$ 53,30 sem juros</span>
+              </div>
+              <div class="product-card__actions">
+                <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn--blue btn--full">
+                  <span>Comprar na Loja Oficial</span>
+                  <span class="btn__arrow-wrap" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Produto 11 -->
+          <article class="product-card gs-reveal" data-category="manutencao" data-price="169.90">
+            <div class="product-card__media">
+              <span class="product-card__badge product-card__badge--blue">Oficina</span>
+              <img class="product-card__img" src="assets/img/produto-bomba-pe.avif" alt="Bomba de Pé Oficina 160 PSI Válvula Dupla" width="400" height="300" loading="lazy" decoding="async">
+            </div>
+            <div class="product-card__body">
+              <span class="product-card__cat">Manutenção</span>
+              <h3>Bomba de Pé Oficina 160 PSI Válvula Dupla</h3>
+              <p class="product-card__compat">Base reforçada · Manômetro analógico de alta precisão</p>
+              <div class="product-card__price">
+                <strong>R$ 169,90</strong>
+                <span>ou 3x de R$ 56,63 sem juros</span>
+              </div>
+              <div class="product-card__actions">
+                <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn--blue btn--full">
+                  <span>Comprar na Loja Oficial</span>
+                  <span class="btn__arrow-wrap" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Produto 12 -->
+          <article class="product-card gs-reveal" data-category="conforto" data-price="139.90">
+            <div class="product-card__media">
+              <span class="product-card__badge product-card__badge--yellow">Ergonomia</span>
+              <img class="product-card__img" src="assets/img/produto-selim-gel.avif" alt="Selim Vazado Ergonômico Gel Antiprostático" width="400" height="300" loading="lazy" decoding="async">
+            </div>
+            <div class="product-card__body">
+              <span class="product-card__cat">Conforto</span>
+              <h3>Selim Vazado Ergonômico Gel Antiprostático</h3>
+              <p class="product-card__compat">Trilhos padrão com escala · Canal central de alívio</p>
+              <div class="product-card__price">
+                <strong>R$ 139,90</strong>
+                <span>ou 3x de R$ 46,63 sem juros</span>
+              </div>
+              <div class="product-card__actions">
+                <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn--blue btn--full">
+                  <span>Comprar na Loja Oficial</span>
+                  <span class="btn__arrow-wrap" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Produto 13 -->
+          <article class="product-card gs-reveal" data-category="seguranca" data-price="219.90">
+            <div class="product-card__media">
+              <span class="product-card__badge product-card__badge--dark">Máxima Proteção</span>
+              <img class="product-card__img" src="assets/img/produto-trava-ulock.avif" alt="Trava U-Lock Aço Temperado 14mm Alta Segurança" width="400" height="300" loading="lazy" decoding="async">
+            </div>
+            <div class="product-card__body">
+              <span class="product-card__cat">Segurança</span>
+              <h3>Trava U-Lock Aço Temperado 14mm Alta Segurança</h3>
+              <p class="product-card__compat">Revestimento em silicone · Suporte de quadro + 3 chaves</p>
+              <div class="product-card__price">
+                <strong>R$ 219,90</strong>
+                <span>ou 4x de R$ 54,97 sem juros</span>
+              </div>
+              <div class="product-card__actions">
+                <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn--blue btn--full">
+                  <span>Comprar na Loja Oficial</span>
+                  <span class="btn__arrow-wrap" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Produto 14 -->
+          <article class="product-card gs-reveal" data-category="iluminacao" data-price="64.90">
+            <div class="product-card__media">
+              <span class="product-card__badge product-card__badge--blue">Smart LED</span>
+              <img class="product-card__img" src="assets/img/produto-lanterna-freio.avif" alt="Lanterna Traseira Inteligente Sensor de Freio" width="400" height="300" loading="lazy" decoding="async">
+            </div>
+            <div class="product-card__body">
+              <span class="product-card__cat">Iluminação</span>
+              <h3>Lanterna Traseira Inteligente Sensor de Freio</h3>
+              <p class="product-card__compat">Aumenta o brilho ao frear · Fixação em canote ou selim</p>
+              <div class="product-card__price">
+                <strong>R$ 64,90</strong>
+                <span>à vista no Pix ou cartão</span>
+              </div>
+              <div class="product-card__actions">
+                <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn--blue btn--full">
+                  <span>Comprar na Loja Oficial</span>
+                  <span class="btn__arrow-wrap" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Produto 15 -->
+          <article class="product-card gs-reveal" data-category="manutencao" data-price="29.90">
+            <div class="product-card__media">
+              <span class="product-card__badge product-card__badge--dark">Emergência</span>
+              <img class="product-card__img" src="assets/img/produto-kit-reparo.avif" alt="Kit Reparo Câmara + 3 Espátulas Nylon Reforçado" width="400" height="300" loading="lazy" decoding="async">
+            </div>
+            <div class="product-card__body">
+              <span class="product-card__cat">Manutenção</span>
+              <h3>Kit Reparo Câmara + 3 Espátulas Nylon Reforçado</h3>
+              <p class="product-card__compat">Estojo compacto · Remendos autoadesivos sem cola</p>
+              <div class="product-card__price">
+                <strong>R$ 29,90</strong>
+                <span>à vista no Pix ou cartão</span>
+              </div>
+              <div class="product-card__actions">
+                <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn--blue btn--full">
+                  <span>Comprar na Loja Oficial</span>
+                  <span class="btn__arrow-wrap" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Produto 16 -->
+          <article class="product-card gs-reveal" data-category="conforto" data-price="49.90">
+            <div class="product-card__media">
+              <span class="product-card__badge product-card__badge--blue">Aderência</span>
+              <img class="product-card__img" src="assets/img/produto-manopla-lock.avif" alt="Manopla Anatômica Lock-On Trava Alumínio" width="400" height="300" loading="lazy" decoding="async">
+            </div>
+            <div class="product-card__body">
+              <span class="product-card__cat">Conforto</span>
+              <h3>Manopla Anatômica Lock-On Trava Alumínio</h3>
+              <p class="product-card__compat">Guidão padrão 22,2mm · Borracha macia anti-vibração</p>
+              <div class="product-card__price">
+                <strong>R$ 49,90</strong>
+                <span>à vista no Pix ou cartão</span>
+              </div>
+              <div class="product-card__actions">
+                <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn--blue btn--full">
+                  <span>Comprar na Loja Oficial</span>
+                  <span class="btn__arrow-wrap" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Produto 17 (Abre a Página 2 no filtro "Todos") -->
+          <article class="product-card gs-reveal" data-category="seguranca" data-price="129.90">
+            <div class="product-card__media">
+              <span class="product-card__badge product-card__badge--yellow">UV400</span>
+              <img class="product-card__img" src="assets/img/produto-oculos-pedal.avif" alt="Óculos Ciclismo Fotocromático Proteção UV400" width="400" height="300" loading="lazy" decoding="async">
+            </div>
+            <div class="product-card__body">
+              <span class="product-card__cat">Segurança</span>
+              <h3>Óculos Ciclismo Fotocromático Proteção UV400</h3>
+              <p class="product-card__compat">Lente ampla antiembaçante · Apoio nasal ajustável</p>
+              <div class="product-card__price">
+                <strong>R$ 129,90</strong>
+                <span>ou 2x de R$ 64,95 sem juros</span>
+              </div>
+              <div class="product-card__actions">
+                <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn--blue btn--full">
+                  <span>Comprar na Loja Oficial</span>
+                  <span class="btn__arrow-wrap" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Produto 18 -->
+          <article class="product-card gs-reveal" data-category="iluminacao" data-price="39.90">
+            <div class="product-card__media">
+              <span class="product-card__badge product-card__badge--dark">Versátil</span>
+              <img class="product-card__img" src="assets/img/produto-sinalizador-clip.avif" alt="Sinalizador Clip LED Recarregável para Capacete" width="400" height="300" loading="lazy" decoding="async">
+            </div>
+            <div class="product-card__body">
+              <span class="product-card__cat">Iluminação</span>
+              <h3>Sinalizador Clip LED Recarregável para Capacete</h3>
+              <p class="product-card__compat">Engate rápido para capacete, mochila ou bolsa de selim</p>
+              <div class="product-card__price">
+                <strong>R$ 39,90</strong>
+                <span>à vista no Pix ou cartão</span>
+              </div>
+              <div class="product-card__actions">
+                <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn--blue btn--full">
+                  <span>Comprar na Loja Oficial</span>
+                  <span class="btn__arrow-wrap" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Produto 19 -->
+          <article class="product-card gs-reveal" data-category="conforto" data-price="94.90">
+            <div class="product-card__media">
+              <span class="product-card__badge product-card__badge--blue">Impermeável</span>
+              <img class="product-card__img" src="assets/img/produto-bolsa-quadro.avif" alt="Bolsa de Quadro Top Tube Porta Celular Touch" width="400" height="300" loading="lazy" decoding="async">
+            </div>
+            <div class="product-card__body">
+              <span class="product-card__cat">Conforto</span>
+              <h3>Bolsa de Quadro Top Tube Porta Celular Touch</h3>
+              <p class="product-card__compat">Telas até 6,8" · Zíper selado e aba contra reflexo</p>
+              <div class="product-card__price">
+                <strong>R$ 94,90</strong>
+                <span>à vista no Pix ou cartão</span>
+              </div>
+              <div class="product-card__actions">
+                <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn--blue btn--full">
+                  <span>Comprar na Loja Oficial</span>
+                  <span class="btn__arrow-wrap" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Produto 20 -->
+          <article class="product-card gs-reveal" data-category="iluminacao" data-price="54.90">
+            <div class="product-card__media">
+              <span class="product-card__badge product-card__badge--yellow">Dia e Noite</span>
+              <img class="product-card__img" src="assets/img/produto-kit-sinalizacao.avif" alt="Kit Sinalização Urbana Recarregável Compacto" width="400" height="300" loading="lazy" decoding="async">
+            </div>
+            <div class="product-card__body">
+              <span class="product-card__cat">Iluminação</span>
+              <h3>Kit Sinalização Urbana Recarregável Compacto</h3>
+              <p class="product-card__compat">Par dianteiro + traseiro · Alça em silicone sem ferramentas</p>
+              <div class="product-card__price">
+                <strong>R$ 54,90</strong>
+                <span>à vista no Pix ou cartão</span>
+              </div>
+              <div class="product-card__actions">
+                <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn--blue btn--full">
+                  <span>Comprar na Loja Oficial</span>
+                  <span class="btn__arrow-wrap" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                  </span>
                 </a>
               </div>
             </div>
           </article>
         </div>
+
+        <!-- Paginação (aparece automaticamente apenas quando houver > 16 produtos) -->
+        <nav class="shop-pagination" id="shop-pagination" aria-label="Paginação de produtos" hidden></nav>
       </div>
     </section>
 

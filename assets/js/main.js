@@ -667,52 +667,181 @@ function initContactForm() {
 }
 
 function initShopFilters() {
-  const filterButtons = document.querySelectorAll('.shop-filter-btn');
-  const cards = Array.from(document.querySelectorAll('.product-card'));
+  const grid = document.getElementById('product-grid');
+  const filterButtons = Array.from(document.querySelectorAll('.shop-filter-btn'));
+  const sortSelect = document.getElementById('shop-sort');
   const countEl = document.getElementById('shop-count');
+  const paginationEl = document.getElementById('shop-pagination');
+  const allCards = Array.from(document.querySelectorAll('.product-card'));
 
-  if (!filterButtons.length || !cards.length) return;
+  if (!grid || !filterButtons.length || !allCards.length) return;
+
+  const ITEMS_PER_PAGE = 16;
+  let currentFilter = 'all';
+  let currentSort = 'default';
+  let currentPage = 1;
+
+  // Placeholder automático enquanto você ainda não salva as imagens reais em assets/img/
+  const fallbackImg =
+    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='450' viewBox='0 0 600 450'%3E%3Crect width='600' height='450' fill='%23e2e8f0'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23475569' font-family='sans-serif' font-size='20' font-weight='700'%3EImagem do Produto%3C/text%3E%3C/svg%3E";
+
+  allCards.forEach((card, index) => {
+    card.dataset.originalIndex = String(index);
+    const img = card.querySelector('.product-card__img');
+    if (img) {
+      img.addEventListener(
+        'error',
+        () => {
+          img.src = fallbackImg;
+        },
+        { once: true }
+      );
+    }
+  });
+
+  function getProcessedCards() {
+    const filtered = allCards.filter((card) => {
+      if (currentFilter === 'all') return true;
+      return card.dataset.category === currentFilter;
+    });
+
+    return filtered.sort((a, b) => {
+      const priceA = parseFloat(a.dataset.price || '0');
+      const priceB = parseFloat(b.dataset.price || '0');
+
+      if (currentSort === 'asc') return priceA - priceB;
+      if (currentSort === 'desc') return priceB - priceA;
+      return Number(a.dataset.originalIndex) - Number(b.dataset.originalIndex);
+    });
+  }
+
+  function renderPagination(totalItems) {
+    if (!paginationEl) return;
+
+    // Exibe a paginação somente quando houver MAIS de 16 produtos
+    if (totalItems <= ITEMS_PER_PAGE) {
+      paginationEl.innerHTML = '';
+      paginationEl.hidden = true;
+      return;
+    }
+
+    const totalPages = Math.ceil(totalItems / ITEMS_PER_PAGE);
+    paginationEl.hidden = false;
+    paginationEl.innerHTML = '';
+
+    const prevBtn = document.createElement('button');
+    prevBtn.type = 'button';
+    prevBtn.className = 'shop-pagination__btn';
+    prevBtn.textContent = 'Anterior';
+    prevBtn.disabled = currentPage === 1;
+    prevBtn.addEventListener('click', () => goToPage(currentPage - 1));
+    paginationEl.appendChild(prevBtn);
+
+    for (let page = 1; page <= totalPages; page++) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `shop-pagination__btn${page === currentPage ? ' is-active' : ''}`;
+      btn.textContent = String(page);
+      btn.setAttribute('aria-label', `Página ${page}`);
+      if (page === currentPage) btn.setAttribute('aria-current', 'page');
+      btn.addEventListener('click', () => goToPage(page));
+      paginationEl.appendChild(btn);
+    }
+
+    const nextBtn = document.createElement('button');
+    nextBtn.type = 'button';
+    nextBtn.className = 'shop-pagination__btn';
+    nextBtn.textContent = 'Próxima';
+    nextBtn.disabled = currentPage === totalPages;
+    nextBtn.addEventListener('click', () => goToPage(currentPage + 1));
+    paginationEl.appendChild(nextBtn);
+  }
+
+  function renderCatalog(animate = false) {
+    const processed = getProcessedCards();
+    const total = processed.length;
+    const totalPages = Math.max(1, Math.ceil(total / ITEMS_PER_PAGE));
+    if (currentPage > totalPages) currentPage = 1;
+
+    const start = (currentPage - 1) * ITEMS_PER_PAGE;
+    const end = Math.min(start + ITEMS_PER_PAGE, total);
+    const visibleCards = processed.slice(start, end);
+    const visibleSet = new Set(visibleCards);
+
+    // Reordena os cards no grid conforme o preço e oculta os demais
+    processed.forEach((card) => {
+      card.hidden = !visibleSet.has(card);
+      grid.appendChild(card);
+    });
+
+    allCards.forEach((card) => {
+      if (!visibleSet.has(card)) {
+        card.hidden = true;
+      }
+    });
+
+    if (countEl) {
+      if (total > ITEMS_PER_PAGE) {
+        countEl.textContent = `Exibindo ${start + 1}–${end} de ${total} produtos`;
+      } else {
+        countEl.textContent = total === 1 ? 'Exibindo 1 produto' : `Exibindo ${total} produtos`;
+      }
+    }
+
+    renderPagination(total);
+
+    if (animate && typeof gsap !== 'undefined' && visibleCards.length) {
+      gsap.fromTo(
+        visibleCards,
+        { y: 14, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.38,
+          stagger: 0.04,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity'
+        }
+      );
+    }
+
+    if (typeof ScrollTrigger !== 'undefined') {
+      ScrollTrigger.refresh();
+    }
+  }
+
+  function goToPage(page) {
+    currentPage = page;
+    renderCatalog(true);
+    const section = document.getElementById('vitrine-produtos');
+    if (section) {
+      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
 
   filterButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const selected = btn.dataset.filter || 'all';
-
       filterButtons.forEach((item) => {
         const active = item === btn;
         item.classList.toggle('is-active', active);
         item.setAttribute('aria-pressed', String(active));
       });
 
-      const visibleCards = [];
-
-      cards.forEach((card) => {
-        const match = selected === 'all' || card.dataset.category === selected;
-        card.hidden = !match;
-        if (match) visibleCards.push(card);
-      });
-
-      if (countEl) {
-        const total = visibleCards.length;
-        countEl.textContent =
-          total === 1 ? 'Exibindo 1 produto' : `Exibindo ${total} produtos`;
-      }
-
-      if (typeof gsap !== 'undefined' && visibleCards.length) {
-        gsap.fromTo(
-          visibleCards,
-          { y: 14, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.38,
-            stagger: 0.04,
-            ease: 'power2.out',
-            clearProps: 'transform,opacity'
-          }
-        );
-      }
+      currentFilter = btn.dataset.filter || 'all';
+      currentPage = 1;
+      renderCatalog(true);
     });
   });
+
+  if (sortSelect) {
+    sortSelect.addEventListener('change', () => {
+      currentSort = sortSelect.value;
+      currentPage = 1;
+      renderCatalog(true);
+    });
+  }
+
+  renderCatalog(false);
 }
 
 function initFaqAccordion() {
